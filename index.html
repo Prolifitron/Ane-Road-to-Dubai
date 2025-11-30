@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ané Pretorius: Road to Dubai 2026</title>
+   
+    <script src="https://cdn.tailwindcss.com"></script>
+   
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
+   
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #050505;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Dynamic Background */
+        .hero-bg {
+            /* Ensures the background radial gradient covers the scroll movement */
+            background: radial-gradient(circle at center, #1e1b4b 0%, #000000 70%);
+            position: relative;
+        }
+      
+        /* Neon Effects */
+        .text-glow {
+            text-shadow: 0 0 15px rgba(236, 72, 153, 0.6);
+        }
+        .border-glow {
+            box-shadow: 0 0 15px rgba(236, 72, 153, 0.3);
+            border: 1px solid #ec4899;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .float-anim {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+      
+        /* Gradient Text */
+        .grad-text {
+            background: linear-gradient(to right, #ec4899, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Custom utility to hide scrollbar while keeping scrolling function */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+
+        /* Gallery Card Enhancements */
+        .gallery-card {
+            /* Enable 3D context for children */
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Smooth transition */
+            border: 2px solid #333; /* Base border */
+            position: relative; /* Needed for positioning caption */
+        }
+      
+        .gallery-card:hover {
+            transform: translateZ(50px) scale(1.05) translateY(-5px);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.5);
+            border-color: #ec4899; /* Highlight border on hover */
+        }
+
+        .gallery-image {
+            transition: transform 0.5s ease;
+        }
+      
+        /* Make images slightly recessed in 3D space */
+        .gallery-card:hover .gallery-image {
+            transform: translateZ(-10px);
+        }
+
+        /* Animation for a gentle, breathing effect */
+        @keyframes card-shift {
+            0% { transform: rotateX(1deg) rotateY(-1deg); }
+            50% { transform: rotateX(-1deg) rotateY(1deg); }
+            100% { transform: rotateX(1deg) rotateY(-1deg); }
+        }
+        .animate-shift {
+            animation: card-shift 8s ease-in-out infinite;
+        }
+      
+        /* Custom styling for FAQ accordion (details/summary) */
+        .faq-item {
+            border-bottom: 1px solid #1f2937; /* Gray-800 equivalent */
+        }
+        .faq-item summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 1.5rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            transition: color 0.3s;
+        }
+        .faq-item summary:hover {
+            color: #ec4899; /* Pink-500 equivalent */
+        }
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+        .faq-item[open] .faq-icon {
+            transform: rotate(45deg);
+        }
+        .faq-content {
+            padding-bottom: 1.5rem;
+            line-height: 1.75;
+            color: #a1a1aa; /* Gray-400 equivalent */
+        }
+    </style>
+</head>
+<body class="bg-black">
+
+    <!-- Hero Section -->
+    <header class="relative min-h-screen flex items-center justify-center px-4 hero-bg">
+        <!-- Parallax Elements (z-0) -->
+        <!-- Layer 1: Slower movement (0.2x scroll) - Further away -->
+        <div id="p-blur-1" class="absolute w-64 h-64 md:w-96 md:h-96 top-1/4 left-1/4 bg-purple-500/30 blur-[100px] rounded-full z-0 pointer-events-none transition-transform duration-75"></div>
+        <!-- Layer 2: Faster movement (0.4x scroll) - Closer -->
+        <div id="p-blur-2" class="absolute w-48 h-48 md:w-72 md:h-72 bottom-1/3 right-1/4 bg-pink-500/40 blur-[120px] rounded-full z-0 pointer-events-none transition-transform duration-75"></div>
+
+        <div class="text-center z-10 max-w-5xl">
+            <div class="inline-block mb-6 px-6 py-2 rounded-full border border-pink-500 bg-pink-500/10 text-pink-400 font-bold tracking-widest uppercase text-sm float-anim">
+                Official Selection #16 • Team South Africa
+            </div>
+          
+            <h1 class="text-6xl md:text-9xl font-black mb-2 leading-tight">
+                ANÉ <span class="grad-text">PRETORIUS</span>
+            </h1>
+            <h2 class="text-3xl md:text-5xl font-bold text-gray-300 mb-8">
+                DUBAI 2026
+            </h2>
+          
+            <p class="text-xl text-gray-400 font-light mb-10 max-w-2xl mx-auto">
+                She has the talent. She has the invitation. Now she needs you to get her on the plane.
+            </p>
+          
+            <div class="flex flex-col md:flex-row gap-6 justify-center">
+              
+                <!-- BackaBuddy Link 1 -->
+                <a href="https://www.backabuddy.co.za/campaign/an-dubai-dance-2026" target="_blank" class="bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white font-bold py-4 px-12 rounded-full text-xl transition-all shadow-lg hover:shadow-pink-500/50">
+                    Sponsor Ané / Donate Now
+                </a>
+                <a href="#proof" class="border border-gray-600 hover:border-white hover:bg-white hover:text-black text-gray-300 font-bold py-4 px-12 rounded-full text-xl transition-all">
+                    See Official Selection
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section class="py-20 bg-black">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+              
+                <!-- Main Image (Ané with medals) -->
+                <div class="w-full md:w-1/2 reveal">
+                    <div class="relative rounded-2xl overflow-hidden border-glow group">
+                      
+                        <img src="https://live.staticflickr.com/65535/54950615762_80c618a5de_z.jpg" onerror="this.onerror=null;this.src='https://placehold.co/400x500/1e1b4b/ffffff?text=Ane+Pretorius+Photo';" alt="Ané Pretorius Dancing with Medals" class="object-cover w-full aspect-[4/5] opacity-90 group-hover:opacity-100 transition-opacity duration-500">
+                        <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black via-black/80 to-transparent">
+                            <h3 class="text-2xl font-bold text-white">Ané Pretorius</h3>
+                            <p class="text-pink-400">Selected for GLX World Finals</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Content -->
+                <div class="w-full md:w-1/2 space-y-8 reveal">
+                    <h2 class="text-4xl md:text-6xl font-black text-white">BORN TO <span class="text-pink-500">PERFORM</span></h2>
+                    <p class="text-lg text-gray-300 leading-relaxed">
+                        For Ané, dance isn't just a hobby—it's her language. From the studios of Limpopo to the national stage, she has poured every ounce of her energy into her craft.
+                    </p>
+                    <p class="text-lg text-gray-300 leading-relaxed">
+                        Her dedication has paid off. As a member of the **Dance for Joy** team, Ané has qualified to represent South Africa at the **GLX Championship World Finals in Dubai** (July 2026).
+                    </p>
+                    <div class="border-l-4 border-pink-500 pl-6 py-2">
+                        <p class="text-xl italic text-white font-light">
+                            "This is my one shot to turn a lifetime of hard work into a career. I just need help clearing the runway."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Official Qualification/Proof Section -->
+    <section id="proof" class="py-20 bg-gray-900 border-y border-gray-800">
+        <div class="container mx-auto px-6 max-w-4xl text-center reveal">
+            <i class="fas fa-certificate text-5xl text-yellow-500 mb-6"></i>
+            <h2 class="text-3xl font-bold mb-8">Official Qualification Verified</h2>
+          
+            <!-- Certificate Image -->
+            <div class="w-full mb-8">
+                <img src="https://live.staticflickr.com/65535/54953071540_aab822387c_b.jpg" onerror="this.onerror=null;this.src='https://placehold.co/800x400/3730a3/ffffff?text=Certificate+Placeholder';" alt="Official Certificate of Qualification" class="mx-auto rounded-xl shadow-2xl border border-gray-700 max-w-full h-auto">
+            </div>
+
+            <div class="bg-black p-8 rounded-xl border border-gray-700 text-left relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-4 opacity-10">
+                    <i class="fas fa-stamp text-9xl text-white"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-400 mb-2 uppercase tracking-widest">Global Dance Supreme Letter excerpt:</h3>
+                <p class="text-gray-300 mb-6 italic">
+                    "We are thrilled to extend our heartfelt congratulations to Dance for Joy... on their remarkable qualification to compete at the GLX Championship World Finals, taking place from 15-19 July 2026 in Dubai, UAE."
+                </p>
+                <div class="bg-gray-800 p-4 rounded-lg border-l-4 border-green-500">
+                    <p class="font-mono text-green-400 text-sm mb-1">OFFICIAL SELECTION LIST:</p>
+                    <p class="font-mono text-white text-lg"><strong>16. Ané Pretorius</strong> <i class="fas fa-check-circle ml-2 text-green-500"></i></p>
+                </div>
+                <p class="text-xs text-gray-500 mt-4">*Reference: Global Dance Supreme Official Invitation, dated 25 November 2025.</p>
+
+                <!-- PDF Link Button -->
+                <div class="text-center mt-6">
+                    <a href="https://drive.google.com/file/d/1zD8vXtWFRkuyu2km-urg8dy8M4Wae_Yo/view?usp=sharing" target="_blank" class="inline-block bg-pink-600 hover:bg-pink-500 text-white font-bold py-3 px-8 rounded-full transition-colors text-sm">
+                        <i class="fas fa-file-pdf mr-2"></i> View Full Official Invitation (2 Pages)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 bg-black">
+        <div class="container mx-auto px-6 reveal">
+            <h2 class="text-4xl md:text-5xl font-black text-center mb-12">
+                MOMENTS OF <span class="grad-text">EXCELLENCE</span>
+            </h2>
+          
+            <!-- Gallery Grid/Scroll -->
+            <div class="flex space-x-6 overflow-x-scroll p-4 -mx-4 hide-scrollbar perspective-1000">
+              
+                <!-- Card 1: National Finals 2025 (Previously Limpopo Provincials) -->
+                <div class="flex-shrink-0 w-64 h-96 rounded-xl overflow-hidden bg-gray-900 gallery-card animate-shift">
+                    <img src="https://live.staticflickr.com/65535/54951188082_eda2d342f6_b.jpg" alt="Ané performing dance move at National Finals" class="object-cover w-full h-full gallery-image">
+                    <div class="absolute bottom-0 bg-black/70 w-full text-sm text-center p-2">National Finals 2025</div>
+                </div>
+              
+                <!-- Card 2: Team DFJ - Dubai Bound (Previously Card 3) -->
+                <div class="flex-shrink-0 w-64 h-96 rounded-xl overflow-hidden bg-gray-900 gallery-card animate-shift" style="animation-delay: 1.5s;">
+                    <img src="https://live.staticflickr.com/65535/54952075041_2ea9680588_b.jpg" alt="Dance for Joy team photo" class="object-cover w-full h-full gallery-image">
+                    <div class="absolute bottom-0 bg-black/70 w-full text-sm text-center p-2">Team DFJ - Dubai Bound</div>
+                </div>
+
+                <!-- Card 3: The World Stage Awaits (Previously Card 4) -->
+                <div class-="flex-shrink-0 w-64 h-96 rounded-xl overflow-hidden bg-gray-900 gallery-card animate-shift" style="animation-delay: 3s;">
+                    <img src="https://live.staticflickr.com/65535/54952377885_84681fcc5b_b.jpg" alt="Dubai 2026 event promotion" class="object-cover w-full h-full gallery-image">
+                    <div class="absolute bottom-0 bg-black/70 w-full text-sm text-center p-2">The World Stage Awaits</div>
+                </div>
+              
+                <!-- Card 4: New Achievement! (Previously Card 5) -->
+                <div class="flex-shrink-0 w-64 h-96 rounded-xl overflow-hidden bg-gray-900 gallery-card animate-shift" style="animation-delay: 4.5s;">
+                    <img src="https://live.staticflickr.com/65535/54952077196_29b0209c64_b.jpg" alt="Ané smiling portrait" class="object-cover w-full h-full gallery-image">
+                    <div class="absolute bottom-0 bg-black/70 w-full text-sm text-center p-2">New Achievement!</div>
+                </div>
+              
+                <!-- Card 5: Another Milestone (The newly added image) -->
+                <div class="flex-shrink-0 w-64 h-96 rounded-xl overflow-hidden bg-gray-900 gallery-card animate-shift" style="animation-delay: 6s;">
+                    <img src="https://live.staticflickr.com/65535/54952066662_8fca159f1e_b.jpg" alt="Ané in a group photo" class="object-cover w-full h-full gallery-image">
+                    <div class="absolute bottom-0 bg-black/70 w-full text-sm text-center p-2">Another Milestone</div>
+                </div>
+            </div>
+            <div class="text-center mt-6 text-gray-500 text-sm">Scroll left/right to see more photos. Hover over a card for a 3D effect.</div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20 bg-gray-900 border-y border-gray-800">
+        <div class="container mx-auto px-6 max-w-3xl reveal">
+            <h2 class="text-4xl md:text-5xl font-black text-center mb-12">
+                FREQUENTLY <span class="grad-text">ASKED QUESTIONS</span>
+            </h2>
+          
+            <div class="bg-black/50 p-6 rounded-xl border border-gray-800">
+              
+                <!-- FAQ Item 1 -->
+                <details class="faq-item">
+                    <summary class="text-white">
+                        Who is Ané Pretorius?
+                        <i class="fas fa-plus text-pink-500 faq-icon"></i>
+                    </summary>
+                    <div class="faq-content">
+                        Ané is a highly dedicated dancer from Limpopo, South Africa, and a star member of the Dance for Joy team. She has earned her spot to represent South Africa at the GLX World Finals through years of dedication and competitive excellence, focusing on modern and contemporary dance styles.
+                    </div>
+                </details>
+              
+                <!-- FAQ Item 2 -->
+                <details class="faq-item">
+                    <summary class="text-white">
+                        What is the GLX Championship World Finals?
+                        <i class="fas fa-plus text-pink-500 faq-icon"></i>
+                    </summary>
+                    <div class="faq-content">
+                        The Global Dance Supreme (GLX) Championship is one of the world's most prestigious international dance competitions, attracting elite dancers from dozens of countries. Competing at this level is the pinnacle of the competitive dance calendar and a gateway to professional opportunities.
+                    </div>
+                </details>
+              
+                <!-- FAQ Item 3 -->
+                <details class="faq-item">
+                    <summary class="text-white">
+                        Why does the trip cost R100,000?
+                        <i class="fas fa-plus text-pink-500 faq-icon"></i>
+                    </summary>
+                    <div class="faq-content">
+                        While the team earned their spot through performance, the invitation requires them to cover all associated costs. This includes return international flights to Dubai, accommodation for 5 nights, Dubai visas, championship registration fees, ground transport, and daily meals, which total the R100,000 goal for Ané's individual contribution.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 4 -->
+                <details class="faq-item">
+                    <summary class="text-white">
+                        How will the funds be used and tracked?
+                        <i class="fas fa-plus text-pink-500 faq-icon"></i>
+                    </summary>
+                    <div class="faq-content">
+                        All funds are managed transparently through the BackaBuddy platform. Every rand donated is strictly allocated according to the budget breakdown provided below, prioritizing flights, accommodation, and registration fees first. Updates will be provided on the campaign page.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 5 -->
+                <details class="faq-item">
+                    <summary class="text-white">
+                        What happens if the goal is exceeded or not met?
+                        <i class="fas fa-plus text-pink-500 faq-icon"></i>
+                    </summary>
+                    <div class="faq-content">
+                        If the goal is exceeded, any surplus funds will be used for essential, unforeseen training costs, competition entry fees for future national qualifiers, or high-quality performance costumes. If the goal is not met, all raised funds will still be prioritized for the most essential costs (like visa/registration) to ensure the trip is still viable.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donate/Call-to-Action Section -->
+    <section id="donate" class="py-24 relative overflow-hidden text-center bg-black">
+      
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-purple-600/20 blur-[120px] rounded-full pointer-events-none"></div>
+
+        <div class="container mx-auto px-6 relative z-10 max-w-3xl">
+            <h2 class="text-5xl md:text-7xl font-black mb-6">BE HER <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-500">SPONSOR</span></h2>
+          
+            <p class="text-xl text-gray-300 mb-6">
+                The invitation is official, but the cost is personal. We need your help to reach our goal of **R100,000** to cover all travel and participation expenses for Ané.
+            </p>
+          
+            <!-- BackaBuddy Link 2 -->
+            <a href="https://www.backabuddy.co.za/campaign/an-dubai-dance-2026" target="_blank" class="inline-block bg-white text-black font-black text-2xl py-6 px-16 rounded-full transform hover:scale-105 transition-all shadow-[0_0_30px_rgba(255,255,255,0.3)] hover:shadow-[0_0_50px_rgba(255,255,255,0.5)]">
+                DONATE ON BACKABUDDY
+            </a>
+
+            <!-- Detailed Expense Breakdown -->
+            <h3 class="text-2xl font-bold text-pink-400 mt-16 mb-6">Budget Breakdown (R95,000 Net Goal)</h3>
+            <div class="bg-gray-900 p-6 rounded-xl border border-gray-800 text-left space-y-3">
+              
+                <div class="flex justify-between items-center text-lg">
+                    <span class="font-semibold text-gray-300"><i class="fas fa-plane text-pink-500 mr-3"></i> Return International Flights</span>
+                    <span class="font-mono text-white">R35,000</span>
+                </div>
+                <div class="flex justify-between items-center text-lg">
+                    <span class="font-semibold text-gray-300"><i class="fas fa-hotel text-purple-500 mr-3"></i> Accommodation (5 nights)</span>
+                    <span class="font-mono text-white">R25,000</span>
+                </div>
+                <div class="flex justify-between items-center text-lg">
+                    <span class="font-semibold text-gray-300"><i class="fas fa-ticket-alt text-yellow-500 mr-3"></i> Championship Registration Fees</span>
+                    <span class="font-mono text-white">R15,000</span>
+                </div>
+                <div class="flex justify-between items-center text-lg">
+                    <span class="font-semibold text-gray-300"><i class="fas fa-utensils text-green-500 mr-3"></i> Daily Meals & Nutrition</span>
+                    <span class="font-mono text-white">R10,000</span>
+                </div>
+                <div class="flex justify-between items-center text-lg">
+                    <span class="font-semibold text-gray-300"><i class="fas fa-passport text-blue-500 mr-3"></i> Dubai Visas & Travel Insurance</span>
+                    <span class="font-mono text-white">R5,000</span>
+                </div>
+                <div class="flex justify-between items-center text-lg">
+                    <span class="font-semibold text-gray-300"><i class="fas fa-car text-orange-500 mr-3"></i> Ground Transport in Dubai</span>
+                    <span class="font-mono text-white">R5,000</span>
+                </div>
+              
+                <div class="border-t border-gray-700 pt-3 mt-3 flex justify-between items-center text-xl font-bold">
+                    <span class="text-white">TOTAL ESTIMATED NET COST:</span>
+                    <span class="grad-text">R95,000</span>
+                </div>
+            </div>
+          
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-8 text-center text-gray-700 text-sm border-t border-gray-900">
+        <p>© 2025 Ané Pretorius Dubai Campaign. Fundraising strictly for individual travel costs.</p>
+    </footer>
+
+    <script>
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Scroll Reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        });
+
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+
+        // NEW: Parallax Scroll Effect for Hero Background
+        const pBlur1 = document.getElementById('p-blur-1');
+        const pBlur2 = document.getElementById('p-blur-2');
+
+        function handleParallax() {
+            // Get the scroll position
+            const scrollY = window.scrollY;
+
+            // Apply different scroll multipliers (speeds) to the background elements
+            if (pBlur1) {
+                // Layer 1 moves slower (0.2x scroll speed) - gives the illusion it's further away
+                pBlur1.style.transform = `translateY(${scrollY * 0.2}px)`;
+            }
+            if (pBlur2) {
+                // Layer 2 moves faster (0.4x scroll speed) - gives the illusion it's closer
+                pBlur2.style.transform = `translateY(${scrollY * 0.4}px)`;
+            }
+        }
+
+        // Attach the parallax handler to the scroll event
+        window.addEventListener('scroll', handleParallax);
+      
+        // Run once on load to set initial position
+        handleParallax();
+    </script>
+</body>
+</html>
